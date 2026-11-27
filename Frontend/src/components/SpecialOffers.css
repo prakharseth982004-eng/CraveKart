@@ -1,0 +1,146 @@
+
+.offers-section {
+  padding: 65px 7%;
+  background: #fbd4c0;
+}
+
+.offers-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.offers-heading span {
+  color: #ff6b35;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.offers-heading h2 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.offers-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+.offers-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.offer-card {
+  min-height: 230px;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.offer-orange {
+  background: #ff6b35;
+  color: white;
+}
+
+.offer-cream {
+  background: #ffe9d9;
+  color: #252525;
+}
+
+.offer-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.offer-content .offer-tag {
+  position: static;
+  order: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.18);
+  letter-spacing: 0;
+}
+
+.offer-cream .offer-tag {
+  background: #ff6b35;
+  color: white;
+}
+
+.offer-content h3 {
+  order: 1;
+  font-size: 27px;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.offer-content p {
+  order: 2;
+  font-size: 13px;
+  margin: 0 0 15px;
+  line-height: 1.5;
+}
+
+.offer-content strong {
+  order: 3;
+  font-size: 13px;
+}
+
+.offer-card img {
+  flex-shrink: 0;
+  width: 145px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .offers-container {
+    grid-template-columns: 1fr;
+  }
+
+  .offers-heading h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 450px) {
+  .offers-section {
+    padding: 45px 5%;
+  }
+
+  .offer-card {
+    min-height: 190px;
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .offer-content h3 {
+    font-size: 21px;
+  }
+
+  .offer-card img {
+    width: 100px;
+    height: 100px;
+  }
+}

@@ -1,0 +1,934 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  background: #fffaf4;
+  padding: 30px 5%;
+  color: #292929;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.admin-header h1 {
+  color: #ff6b35;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.admin-header p,
+.orders-heading p {
+  color: #777;
+}
+
+.admin-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.refresh-btn,
+.admin-logout {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.refresh-btn {
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.admin-logout {
+  background: #ff6b35;
+  color: white;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.stat-card svg {
+  color: #ff6b35;
+  width: 30px;
+  height: 30px;
+}
+
+.stat-card p {
+  color: #777;
+  font-size: 14px;
+}
+
+.stat-card h2 {
+  margin-top: 7px;
+  font-size: 25px;
+}
+
+.admin-orders {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.orders-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.orders-heading h2 {
+  margin-bottom: 6px;
+}
+
+.orders-heading > span {
+  background: #fff0e8;
+  color: #e65c2c;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-order-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.order-top,
+.order-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.order-top small {
+  color: #888;
+  display: block;
+  margin-top: 6px;
+}
+
+.order-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #fff0e8;
+  color: #e65c2c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-status.delivered {
+  background: #e6f7ed;
+  color: #16834a;
+}
+
+.order-status.cancelled {
+  background: #ffe9e9;
+  color: #d32f2f;
+}
+
+.order-customer,
+.order-items {
+  margin-top: 22px;
+  line-height: 1.8;
+}
+
+.order-customer h4,
+.order-items h4 {
+  margin-bottom: 8px;
+}
+
+.order-customer p,
+.order-bottom p {
+  color: #666;
+  font-size: 14px;
+}
+
+.admin-food-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: #555;
+}
+
+.order-bottom {
+  border-top: 1px solid #eee;
+  padding-top: 18px;
+  margin-top: 18px;
+}
+
+.order-bottom h3 {
+  margin-top: 5px;
+  color: #ff6b35;
+}
+
+.status-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.status-controls select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: white;
+}
+
+.status-controls button {
+  background: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.status-controls button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.admin-message {
+  text-align: center;
+  padding: 35px;
+  color: #777;
+}
+
+.admin-error {
+  text-align: center;
+  padding: 25px;
+  color: #d32f2f;
+}
+
+@media (max-width: 900px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-dashboard {
+    padding: 20px 4%;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .stat-card h2 {
+    font-size: 20px;
+  }
+
+  .orders-heading,
+  .order-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status-controls {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .status-controls select,
+  .status-controls button {
+    width: 100%;
+  }
+
+  .admin-order-card {
+    padding: 15px;
+  }
+}
+
+
+/* FOOD MANAGEMENT */
+
+.food-management {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 35px;
+}
+
+.food-heading,
+.food-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.food-heading h2 {
+  margin-bottom: 6px;
+}
+
+.food-heading p {
+  color: #777;
+}
+
+.food-heading > span {
+  background: #fff0e8;
+  color: #e65c2c;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.food-form {
+  background: #fffaf4;
+  border: 1px solid #ffe5d7;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 30px;
+}
+
+.food-form h3 {
+  margin-bottom: 20px;
+}
+
+.food-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.food-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.food-input-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.food-input-group input,
+.food-input-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+}
+
+.food-input-group input:focus,
+.food-input-group textarea:focus {
+  border-color: #ff6b35;
+}
+
+.food-input-group textarea {
+  resize: vertical;
+}
+
+.food-full-width {
+  grid-column: 1 / -1;
+}
+
+.food-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.food-form-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #ff6b35;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.food-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.food-form-actions .cancel-edit-btn {
+  background: #777;
+}
+
+.food-list-heading {
+  margin-bottom: 18px;
+}
+
+.admin-food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.admin-food-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+
+.admin-food-card > img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: #fff0e8;
+}
+
+.admin-food-details {
+  padding: 15px;
+}
+
+.admin-food-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-food-title h4 {
+  font-size: 16px;
+}
+
+.admin-food-title span {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.food-category {
+  color: #ff6b35;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.food-description {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 8px;
+  min-height: 40px;
+}
+
+.admin-food-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #eee;
+  padding-top: 13px;
+  margin-top: 13px;
+}
+
+.admin-food-actions > strong {
+  color: #ff6b35;
+  font-size: 18px;
+}
+
+.admin-food-actions > div {
+  display: flex;
+  gap: 7px;
+}
+
+.admin-food-actions button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.edit-food-btn {
+  background: #2776c7;
+}
+
+.delete-food-btn {
+  background: #dc3545;
+}
+
+@media (max-width: 900px) {
+  .admin-food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .food-management {
+    padding: 16px;
+  }
+
+  .food-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .food-form {
+    padding: 15px;
+  }
+
+  .food-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-full-width {
+    grid-column: auto;
+  }
+
+  .food-form-actions {
+    flex-direction: column;
+  }
+
+  .food-form-actions button {
+    width: 100%;
+  }
+
+  .admin-food-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Customer Management */
+.customer-management {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  margin-top: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.customer-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.customer-heading h2 {
+  font-size: 23px;
+  color: #292929;
+  margin-bottom: 6px;
+}
+
+.customer-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+.customer-heading span {
+  background: #fff0e8;
+  color: #ff6b35;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.customer-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.customer-table th {
+  background: #fff7f1;
+  color: #555;
+  padding: 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.customer-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #eee;
+  color: #444;
+  font-size: 14px;
+}
+
+.customer-table tbody tr:hover {
+  background: #fffaf6;
+}
+
+.customer-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 600px) {
+  .customer-management {
+    padding: 16px;
+  }
+
+  .customer-heading h2 {
+    font-size: 19px;
+  }
+}
+
+.customer-search {
+  margin-bottom: 20px;
+}
+
+.customer-search input {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px 15px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+.customer-search input:focus {
+  border-color: #ff6b35;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+/* Order Search and Filters */
+.order-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.order-filters input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 15px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+.order-filters select {
+  padding: 12px 15px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  background: white;
+  outline: none;
+}
+
+.order-filters input:focus,
+.order-filters select:focus {
+  border-color: #ff6b35;
+}
+
+.order-filters button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #ff6b35;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.order-filters button:hover {
+  background: #e85a28;
+}
+
+/* REVIEWS & RATINGS MANAGEMENT */
+
+.review-management {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin: 30px 0;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.review-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.review-heading h2 {
+  margin-bottom: 6px;
+}
+
+.review-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+.review-heading > span {
+  background: #fff0e8;
+  color: #e65c2c;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-reviews-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.admin-review-card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fffdfb;
+}
+
+.admin-review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-review-top h3 {
+  font-size: 17px;
+  color: #292929;
+  margin-bottom: 8px;
+}
+
+.admin-review-customer {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+.admin-review-email {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+.admin-review-rating {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.admin-review-rating span {
+  color: #f5a623;
+  font-size: 21px;
+  letter-spacing: 2px;
+}
+
+.admin-review-rating strong {
+  color: #555;
+  font-size: 13px;
+}
+
+.admin-review-comment {
+  margin-top: 12px;
+  padding: 13px;
+  background: #fff5ee;
+  border-radius: 8px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-review-date {
+  color: #888;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+.delete-review-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 7px;
+  background: #ffe9e9;
+  color: #d32f2f;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.delete-review-btn:hover {
+  background: #ffd5d5;
+}
+
+.delete-review-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .admin-reviews-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .review-management {
+    padding: 16px;
+  }
+
+  .review-heading {
+    align-items: flex-start;
+  }
+
+  .admin-review-card {
+    padding: 15px;
+  }
+
+  .admin-review-top {
+    flex-direction: column;
+  }
+}
+
+/* REVIEW STATISTICS */
+
+.review-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.review-stat-card {
+  background: #fff7f1;
+  border: 1px solid #ffe5d7;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.review-stat-card span {
+  color: #777;
+  font-size: 14px;
+}
+
+.review-stat-card h2 {
+  color: #ff6b35;
+  font-size: 27px;
+  margin-top: 8px;
+}
+
+.rating-breakdown {
+  background: #fffdfb;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.rating-breakdown h3 {
+  margin-bottom: 18px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 13px 0;
+  font-size: 14px;
+}
+
+.rating-row > span:first-child {
+  width: 45px;
+  white-space: nowrap;
+}
+
+.rating-bar {
+  flex: 1;
+  height: 10px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  background: #ffad42;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.rating-count {
+  width: 25px;
+  text-align: right;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .review-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .review-stat-card {
+    padding: 14px;
+  }
+
+  .review-stat-card h2 {
+    font-size: 22px;
+  }
+
+  .rating-breakdown {
+    padding: 15px;
+  }
+}
