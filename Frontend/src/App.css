@@ -1283,3 +1283,208 @@
     width: min(340px, calc(100vw - 20px));
   }
 }
+
+
+/* =========================================
+   CRAVEKART MOBILE FIXES
+   Desktop design remains unchanged
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* HERO SECTION */
+  .hero {
+    min-height: 0;
+    padding: 35px 20px 105px;
+    text-align: center;
+  }
+
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+  }
+
+  /* Heading */
+  .hero-heading {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-heading h1 {
+    width: 100%;
+    font-size: clamp(30px, 7vw, 40px);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: break-word;
+    margin: 0;
+  }
+
+  /* Hero content */
+  .hero-left {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .hero-tag {
+    font-size: 10px;
+    padding: 9px 14px;
+  }
+
+  .hero-left p {
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 17px 0 20px;
+    text-align: center;
+  }
+
+  /* Search */
+  .search-box {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    gap: 7px;
+    padding: 6px 7px 6px 12px;
+  }
+
+  .search-box input {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .search-box button {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  /* Explore */
+  .explore-btn {
+    margin: 17px auto 0;
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+
+  /* Delivery badge */
+  .delivery-badge {
+    right: 50%;
+    bottom: 17px;
+    transform: translateX(50%);
+    padding: 10px 15px;
+    gap: 9px;
+  }
+
+  .delivery-badge span {
+    font-size: 21px;
+  }
+
+  .delivery-badge strong {
+    font-size: 12px;
+  }
+
+  .delivery-badge small {
+    font-size: 10px;
+  }
+
+  /* Video: reduce dark overlay */
+  .hero-overlay {
+    background: rgba(0, 0, 0, 0.32);
+  }
+
+  .hero-video {
+    object-position: center;
+  }
+
+  /* MOBILE PROFILE MENU */
+  .profile-wrapper {
+    width: 100%;
+  }
+
+  .profile-trigger {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .profile-dropdown {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    box-shadow: none;
+    border-radius: 10px;
+  }
+
+  .profile-menu-link,
+  .profile-edit-btn,
+  .profile-logout {
+    justify-content: flex-start;
+    padding: 12px;
+  }
+
+  /* Notification dropdown */
+  .notification-wrapper {
+    width: 100%;
+  }
+
+  .notification-trigger {
+    justify-content: flex-start;
+  }
+}
+
+/* Small mobile phones */
+@media (max-width: 380px) {
+  .hero {
+    padding: 28px 14px 100px;
+  }
+
+  .hero-heading h1 {
+    font-size: 29px;
+  }
+
+  .hero-left p {
+    font-size: 13px;
+  }
+
+  .search-box {
+    gap: 5px;
+  }
+
+  .search-box button {
+    padding: 10px;
+  }
+}
+
+/* MOBILE NAVBAR NOTIFICATION FIX */
+
+@media (max-width: 768px) {
+  .notification-wrapper {
+    width: 100%;
+  }
+
+  .notification-dropdown {
+    position: static !important;
+    width: 100% !important;
+    max-height: 300px;
+    margin-top: 8px;
+    box-sizing: border-box;
+    box-shadow: none;
+    border: 1px solid #f1e8dc;
+  }
+
+  .notification-list {
+    max-height: 230px;
+    overflow-y: auto;
+  }
+
+  .profile-wrapper {
+    width: 100%;
+  }
+}

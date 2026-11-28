@@ -379,9 +379,10 @@ function Navbar() {
               <button
                 type="button"
                 className="notification-trigger"
-                onClick={() =>
-                  setShowNotifications(!showNotifications)
-                }
+                onClick={() => {
+  setShowNotifications(!showNotifications);
+  setShowProfileMenu(false);
+}}
               >
                 <Bell size={22} />
 
@@ -418,13 +419,12 @@ function Navbar() {
                         <button
                           type="button"
                           key={notification._id}
-                          className={`notification-item ${
-                            notification.isRead ? "read" : "unread"
-                          }`}
+                          className={`notification-item ${notification.isRead ? "read" : "unread"
+                            }`}
                           onClick={() =>
                             handleNotificationClick(notification)
                           }
-                        >
+                      >
                           <span className="notification-dot"></span>
 
                           <span className="notification-content">
@@ -451,7 +451,10 @@ function Navbar() {
               <button
                 className="profile-trigger"
                 type="button"
-                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                onClick={() => {
+  setShowProfileMenu(!showProfileMenu);
+  setShowNotifications(false);
+}}
               >
                 <UserRound size={19} />
                 <span>{user.name}</span>
