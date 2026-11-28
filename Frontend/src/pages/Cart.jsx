@@ -107,10 +107,7 @@ function Cart() {
                 <span>₹{cartTotal}</span>
               </div>
 
-              <div className="summary-row">
-                <span>Delivery Fee</span>
-                <span>Free</span>
-              </div>
+              
 
               <div className="summary-total">
                 <strong>Total</strong>
