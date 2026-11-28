@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Tag, CheckCircle, XCircle } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { API } from "../api";
 
 function Checkout() {
   const { cartItems, cartTotal, clearCart } = useCart();
@@ -138,7 +139,7 @@ function Checkout() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/orders", {
+      const response = await fetch(`${API}/api/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

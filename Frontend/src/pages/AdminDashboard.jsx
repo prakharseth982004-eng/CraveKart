@@ -13,11 +13,12 @@ import {
   X,
 } from "lucide-react";
 import "./AdminDashboard.css";
+import { API } from "../api";
 
-const API = "http://localhost:5000/api/orders";
-const FOOD_API = "http://localhost:5000/api/foods";
-const CUSTOMER_API = "http://localhost:5000/api/auth/customers";
-const REVIEW_API = "http://localhost:5000/api/reviews";
+const ORDER_API = `${API}/api/orders`;
+const FOOD_API = `${API}/api/foods`;
+const CUSTOMER_API = `${API}/api/auth/customers`;
+const REVIEW_API = `${API}/api/reviews`;
 
 const statuses = [
   "Placed",
@@ -76,7 +77,7 @@ function AdminDashboard() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API}/all`, {
+      const response = await fetch(`${ORDER_API}/all`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -243,7 +244,7 @@ function AdminDashboard() {
     try {
       setUpdating(orderId);
 
-      const response = await fetch(`${API}/${orderId}/status`, {
+     const response = await fetch(`${ORDER_API}/${orderId}/status`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

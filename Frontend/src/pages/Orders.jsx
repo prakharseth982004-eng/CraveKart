@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import "./Orders.css";
 
-const API = "http://localhost:5000";
+import { API } from "../api";
 
 const trackingSteps = [
   { status: "Placed", label: "Order Placed", icon: CheckCircle },

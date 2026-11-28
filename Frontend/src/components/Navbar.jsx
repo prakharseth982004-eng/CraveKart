@@ -18,6 +18,7 @@ import {
 import { io } from "socket.io-client";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import { API } from "../api";
 
 function Navbar() {
   const { cartCount } = useCart();
@@ -64,7 +65,7 @@ function Navbar() {
     const fetchNotifications = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/notifications",
+          `${API}/api/notifications`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -85,7 +86,7 @@ function Navbar() {
 
     fetchNotifications();
 
-    const socket = io("http://localhost:5000", {
+    const socket = io(API, {
       auth: { token },
     });
 
@@ -230,7 +231,7 @@ function Navbar() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        `${API}/api/auth/profile`,
         {
           method: "PUT",
           headers: {
@@ -267,7 +268,7 @@ function Navbar() {
     if (!notification.isRead) {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/notifications/${notification._id}/read`,
+          `${API}/api/notifications/${notification._id}/read`,
           {
             method: "PUT",
             headers: {
@@ -301,7 +302,7 @@ function Navbar() {
   const handleMarkAllRead = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/notifications/read-all",
+        `${API}/api/notifications/read-all`,
         {
           method: "PUT",
           headers: {

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Star, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
+import { API } from "../api";
 import "./FoodCard.css";
 
 function FoodCard({ searchTerm = "" }) {
@@ -15,9 +16,7 @@ function FoodCard({ searchTerm = "" }) {
   useEffect(() => {
     const fetchFoods = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/foods"
-        );
+        const response = await fetch(`${API}/api/foods`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch food items");
@@ -56,11 +55,10 @@ function FoodCard({ searchTerm = "" }) {
 
   return (
     <section className="food-section" id="food">
-
       <Link to="/cart" className="cart-count-display">
-  <ShoppingBag size={20} />
-  <span>Cart Items: {cartCount}</span>
-</Link>
+        <ShoppingBag size={20} />
+        <span>Cart Items: {cartCount}</span>
+      </Link>
 
       <div className="food-heading">
         <span>OUR MENU</span>
@@ -95,10 +93,7 @@ function FoodCard({ searchTerm = "" }) {
               return (
                 <div className="food-card" key={food.id}>
                   <div className="food-image">
-                    <img
-                      src={food.image}
-                      alt={food.name}
-                    />
+                    <img src={food.image} alt={food.name} />
                   </div>
 
                   <div className="food-info">
@@ -145,7 +140,6 @@ function FoodCard({ searchTerm = "" }) {
           </div>
         </>
       )}
-
     </section>
   );
 }
