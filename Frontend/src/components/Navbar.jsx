@@ -339,7 +339,7 @@ function Navbar() {
       <nav className="navbar">
         {/* Logo */}
         <Link to="/" className="navbar-logo">
-          Crave<span>Kart</span> 🍔
+          The<span>Rasoi Of Vihaana's Dadi</span> 🍔
         </Link>
 
         {/* Location */}
