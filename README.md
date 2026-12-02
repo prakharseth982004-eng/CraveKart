@@ -118,7 +118,7 @@ Open the local URL shown by Vite in your browser.
 
 **Prakhar Seth**
 
-GitHub: YOUR_GITHUB_USERNAME
+GitHub: prakharseth982004-eng
 
 ---
 
