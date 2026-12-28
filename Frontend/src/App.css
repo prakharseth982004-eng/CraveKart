@@ -1494,3 +1494,19 @@
   height: auto;
   object-fit: contain;
 }
+
+/* CraveKart Navbar Logo Fix */
+.brand-logo {
+  height: 48px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Navbar height control */
+.navbar {
+  min-height: 70px;
+  align-items: center;
+}
