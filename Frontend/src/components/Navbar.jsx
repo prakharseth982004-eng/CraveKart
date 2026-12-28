@@ -337,6 +337,12 @@ function Navbar() {
   return (
     <>
       <nav className="navbar">
+
+        <img
+  src="/cravekart-logo.png"
+  alt="CraveKart"
+  className="brand-logo"
+/>
         {/* Logo */}
         <Link to="/" className="navbar-logo">
           Crave<span>Kart</span> 🍔
